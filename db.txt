@@ -1,0 +1,30 @@
+
+CREATE TABLE clientes (
+    id SERIAL PRIMARY KEY,
+    cedula VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE prestamos (
+    id SERIAL PRIMARY KEY,
+    monto_total NUMERIC NOT NULL,
+    tasa_interes NUMERIC NOT NULL,
+    cliente_id INTEGER NOT NULL,
+    CONSTRAINT fk_cliente
+        FOREIGN KEY (cliente_id)
+        REFERENCES clientes(id)
+        ON DELETE CASCADE
+);
+
+
+CREATE TABLE pagos (
+    id SERIAL PRIMARY KEY,
+    fecha_pago DATE NOT NULL,
+    monto_pago NUMERIC NOT NULL,
+    prestamo_id INTEGER NOT NULL,
+    CONSTRAINT fk_prestamo
+        FOREIGN KEY (prestamo_id)
+        REFERENCES prestamos(id)
+        ON DELETE CASCADE
+);
+
