@@ -1,7 +1,9 @@
 package com.prog.prestamos.rest;
 
 import com.prog.prestamos.db.Prestamo;
+import com.prog.prestamos.dto.PagoDTO;
 import com.prog.prestamos.dto.PrestamoDTO;
+import com.prog.prestamos.repo.PagoRepo;
 import com.prog.prestamos.repo.PrestamoRepo;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -22,6 +24,8 @@ import java.util.List;
 public class PrestamoRest {
     @Inject
     PrestamoRepo prestamoRepo;
+    @Inject
+    PagoRepo pagoRepo;
 
     @Inject
     @ConfigProperty(name = "quarkus.http.port")
@@ -44,6 +48,19 @@ public class PrestamoRest {
                     dto.setClienteId(prestamo.getClienteId());
                     dto.setMontoTotal(prestamo.getMontoTotal());
                     dto.setTasaInteres(prestamo.getTasaInteres());
+                    var pagos = pagoRepo.findByPrestamoId(prestamo.getId()).stream().map(
+                            pago -> {
+                                var pagoDto = new PagoDTO();
+                                pagoDto.setId(pago.getId());
+                                pagoDto.setPrestamoId(pago.getPrestamoId());
+                                pagoDto.setFechaPago(pago.getFechaPago());
+                                pagoDto.setMontoPago(pago.getMontoPago());
+                                return pagoDto;
+                            }
+                    ).toList(
+                    );
+
+                    dto.setPagos(pagos);
                     return dto;
                 })
                 .toList();

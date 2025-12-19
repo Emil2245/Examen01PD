@@ -16,7 +16,7 @@ import java.net.InetAddress;
 import java.util.List;
 
 @ApplicationScoped
-public class AuthorsLifecycle {
+public class PrestamosLifecycle {
 
     @Inject
     @ConfigProperty(name = "consul.host", defaultValue = "localhost")
@@ -29,7 +29,7 @@ public class AuthorsLifecycle {
     Integer appPort;
 
     public void init(@Observes StartupEvent event, Vertx vertx) {
-        System.out.println("*******************AuthorsLifecycle init()");
+        System.out.println("*******************PrestamosLifecycle init()");
         System.out.println(vertx);
         try {
 
@@ -44,14 +44,14 @@ public class AuthorsLifecycle {
             ConsulClient client = ConsulClient.create(vertx, options);
 
             var tags = List.of("traefik.enable=true",
-                    "traefik.http.routers.authors.rule=PathPrefix(`/app-authors`)",
-                    "traefik.http.middlewares.authors-stripprefix.stripPrefix.prefixes=/app-authors",
-                    "traefik.http.routers.authors.middlewares=authors-stripprefix"
+                    "traefik.http.routers.prestamos.rule=PathPrefix(`/app-prestamos`)",
+                    "traefik.http.middlewares.prestamos-stripprefix.stripPrefix.prefixes=/app-prestamos",
+                    "traefik.http.routers.prestamos.middlewares=prestamos-stripprefix"
             );
 
             ServiceOptions serviceOptions = new ServiceOptions()
-                    .setName("app-authors")
-                    .setId("app-authors-" + appPort)
+                    .setName("app-prestamos")
+                    .setId("app-prestamos-" + appPort)
                     .setAddress(ipAddress)
                     .setPort(appPort)
                     .setCheckOptions(checkOptions)
@@ -68,14 +68,14 @@ public class AuthorsLifecycle {
     }
 
     public void stop(@Observes ShutdownEvent ev, Vertx vertx) {
-        System.out.println("*******************AuthorsLifecycle stop()");
+        System.out.println("*******************PrestamosLifecycle stop()");
         try {
 
             ConsulClientOptions options = new ConsulClientOptions().setHost(consulHost).setPort(consulPort);
 
             ConsulClient client = ConsulClient.create(vertx, options);
 
-            String serviceId = "app-authors-" + appPort;
+            String serviceId = "app-prestamos-" + appPort;
 
             client.deregisterService(serviceId).onSuccess(it -> {
                 System.out.println("Service deregistered: " + serviceId);

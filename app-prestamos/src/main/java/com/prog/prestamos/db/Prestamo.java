@@ -7,7 +7,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "prestamos")
+@Table(name = "prestamo")
 @Getter @Setter
 public class Prestamo {
     @Id
